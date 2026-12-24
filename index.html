@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Днём Рождения, Карамелька!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at top, #2b1055, #0a0a2a 70%);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent);
+      background-size: 200px 200px;
+      animation: twinkle 5s infinite alternate;
+    }
+    @keyframes twinkle { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+
+    .floating {
+      position: fixed;
+      top: -10vh;
+      color: rgba(255, 182, 193, 0.7);
+      font-size: 20px;
+      animation: fall linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      text-align: center;
+    }
+
+    header { margin-bottom: 50px; animation: fadeInDown 1.5s ease-out; }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Marck Script', cursive;
+      font-size: 3rem;
+      color: #ffd1dc;
+      text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #e0b0ff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 30px 25px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease-out;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+
+    .card h2 {
+      font-family: 'Marck Script', cursive;
+      font-size: 2rem;
+      color: #ffb6c1;
+      margin-bottom: 15px;
+    }
+    .card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #f0e6ff;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff69b4, #b19cd9);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 105, 180, 0.8); }
+
+    .main-menu { transition: opacity 0.8s ease, transform 0.8s ease; }
+    .main-menu.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    #gift-room {
+      display: none;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #gift-room.visible {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Вертикальная лента воспоминаний */
+    .memory-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin: 30px auto;
+      max-width: 500px;
+    }
+
+    .memory-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    .memory-item:hover { transform: scale(1.02); }
+
+    .memory-photo {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .memory-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .memory-caption {
+      font-size: 0.95rem;
+      color: #f0e6ff;
+      font-weight: 300;
+    }
+
+    .love {
+      font-family: 'Marck Script', cursive;
+      font-size: 2.2rem;
+      color: #ffd1dc;
+      margin-top: 20px;
+      text-shadow: 0 0 10px #ff69b4;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: none;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .card { padding: 20px 15px; }
+      .card h2 { font-size: 1.6rem; }
+      .memory-photo { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="container">
+    <!-- Главное меню -->
+    <div class="main-menu" id="mainMenu">
+      <header>
+        <h1>С Днём Рождения, Карамелька!</h1>
+        <p class="subtitle">25 декабря • твой день</p>
+      </header>
+
+      <div class="card">
+        <h2>Ты — моя вселенная</h2>
+        <p>Я хотел сделать что-то, что останется не только в коробке с подарком, но и в памяти навсегда. Этот маленький сайт — для тебя.</p>
+      </div>
+
+      <div class="card">
+        <h2>Спасибо, что ты рядом</h2>
+        <p>За каждый разговор, за твою улыбку, за то, что даже в самые тяжёлые дни ты остаёшься собой. С тобой мне тепло даже в самый холодный вечер.</p>
+      </div>
+
+      <div class="card">
+        <h2>Мой подарок</h2>
+        <p>Нажми на кнопку — и ты увидишь ленту наших воспоминаний.</p>
+        <button class="btn" onclick="openGift()">Открыть</button>
+      </div>
+    </div>
+
+    <!-- Комната воспоминаний -->
+    <div id="gift-room">
+      <h1>Наши воспоминания</h1>
+      <p class="subtitle" style="margin-bottom: 20px;">Немного тепла от меня тебе</p>
+
+      <div class="memory-feed">
+        <div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-04-17_15-20-17.jpg" alt="Наше фото">
+          </div>
+          <div class="memory-caption">Наш первый день, когда мы начали переписку 💙</div>
+        </div>
+        <div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-07-30_00-18-34.jpg" alt="Наше фото">
+          </div>
+          <div class="memory-caption">Это мы ГТО сдавали, к слову мы всё еще не знаем результаты) 😵</div>
+        </div>
+        <div class="memory-item">
+  <div class="memory-photo double">
+    <img src="photo_2026-05-03_16-42-07.jpg" alt="Наше фото">
+    <img src="photo_2026-05-03_16-43-45.jpg" alt="Наше фото">
+  </div>
+  <div class="memory-caption"> А нашу встречу и кофе помнишь?) 💖</div>
+</div>
+        <div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-05-05_21-54-34.jpg" alt="Наше фото">
+          </div>
+          <div class="memory-caption">А здесь ты очень миленько уснула, пока я не видел 🌸</div>
+        </div>
+<div class="memory-item">
+  <div class="memory-photo double">
+    <img src="photo_2026-05-24_21-03-27.jpg" alt="Наше фото">
+    <img src="photo_2026-05-24_21-03-24.jpg" alt="Наше фото">
+  </div>
+  <div class="memory-caption">А тут мы кушаем роллы, ты была в замечательном платье, но потом пошел дождик( 😓</div>
+</div>	
+<div class="memory-item">
+  <div class="memory-photo double">
+    <img src="photo_2026-05-26_11-35-59.jpg" alt="Наше фото">
+    <img src="photo_2026-05-26_19-46-14.jpg" alt="Наше фото">
+  </div>
+  <div class="memory-caption">А это наш последний звонок 🤭</div>
+</div>	
+<div class="memory-item">
+  <div class="memory-photo double">
+    <img src="photo_2026-06-27_00-31-06.jpg" alt="Наше фото">
+    <img src="photo_2026-06-27_13-32-41.jpg" alt="Наше фото">
+  </div>
+  <div class="memory-caption">Наш выпускной) 😊</div>
+</div>
+        <div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-12-24_16-51-31.jpg" alt="Наше фото">
+          </div>
+  <div class="memory-caption"> Моя дршка 🥳</div>
+</div>
+<div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-09-05_21-57-19.jpg" alt="Наше фото">
+          </div>
+  <div class="memory-caption"> Наша ночная прогулка 😴</div>
+</div>
+<div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-11-06_21-44-47.jpg" alt="Наше фото">
+          </div>
+  <div class="memory-caption"> Поход на концерт 😝</div>
+</div>
+<div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-11-28_00-40-20.jpg" alt="Наше фото">
+          </div>
+  <div class="memory-caption"> Я просто молодой талант)) 🥰</div>
+</div>
+<div class="memory-item">
+          <div class="memory-photo">
+            <img src="photo_2026-11-16_22-05-44.jpg" alt="Наше фото">
+          </div>
+  <div class="memory-caption"> Спасибо тебе за всё принцесса моя, ты у меня самая лучшая, я тебя очень сильно люблю, ещё раз с днём рождения дорогая! </div>
+</div>
+        <!-- Добавляй сюда новые блоки memory-item -->
+      </div>
+
+      <p class="love">Люблю тебя, твой Матвей ❤️</p>
+      <button class="btn back-btn" onclick="closeGift()">Вернуться назад</button>
+    </div>
+
+    <footer>
+      Сделано с душой и любовью 🎁
+    </footer>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(card => observer.observe(card));
+
+    function openGift() {
+      const mainMenu = document.getElementById('mainMenu');
+      const giftRoom = document.getElementById('gift-room');
+      
+      mainMenu.classList.add('hidden');
+      
+      setTimeout(() => {
+        giftRoom.style.display = 'block';
+        setTimeout(() => {
+          giftRoom.classList.add('visible');
+          giftRoom.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      }, 500);
+    }
+
+    function closeGift() {
+      const mainMenu = document.getElementById('mainMenu');
+      const giftRoom = document.getElementById('gift-room');
+      
+      giftRoom.classList.remove('visible');
+      
+      setTimeout(() => {
+        giftRoom.style.display = 'none';
+        mainMenu.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 500);
+    }
+
+    function createFloating() {
+      const symbols = ['❤️', '✨', '🌸', '❄️'];
+      const item = document.createElement('div');
+      item.classList.add('floating');
+      item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      item.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 8000);
+    }
+    setInterval(createFloating, 500);
+  </script>
+</body>
+</html>
